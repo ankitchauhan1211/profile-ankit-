@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://profile-ankit-gamma.vercel.app/sitemap.xml
