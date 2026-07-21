@@ -84,7 +84,7 @@ export const PROFILE = {
       stack:
         "React Native • Firebase • Socket.io • REST APIs",
 
-      link: "#",
+      link: "https://play.google.com/store/apps/details?id=com.baatein&hl=en_IN",
     },
 
     {
@@ -95,19 +95,19 @@ export const PROFILE = {
       stack:
         "React Native • Redux Toolkit • REST APIs",
 
-      link: "#",
+      link: "https://play.google.com/store/apps/details?id=com.baateinpartner&hl=en_IN",
     },
 
-    {
-      name: "Bharat Home Admin Panel",
-      desc:
-        "Admin dashboard for managing users, consultants, subscriptions, permissions, analytics, and payments.",
+    // {
+    //   name: "Bharat Home Admin Panel",
+    //   desc:
+    //     "Admin dashboard for managing users, consultants, subscriptions, permissions, analytics, and payments.",
 
-      stack:
-        "React.js • Material UI • Ant Design • REST APIs",
+    //   stack:
+    //     "React.js • Material UI • Ant Design • REST APIs",
 
-      link: "#",
-    },
+    //   link: "#",
+    // },
 
     {
       name: "TheMarketPulse",
@@ -117,7 +117,7 @@ export const PROFILE = {
       stack:
         "React.js • Node.js • REST APIs",
 
-      link: "#",
+      link: "https://themarketspulse.com",
     },
 
     {
@@ -131,16 +131,16 @@ export const PROFILE = {
       link: "#",
     },
 
-    {
-      name: "DuoChat",
-      desc:
-        "Modern messaging application with authentication, profile management, and real-time conversations.",
+    // {
+    //   name: "DuoChat",
+    //   desc:
+    //     "Modern messaging application with authentication, profile management, and real-time conversations.",
 
-      stack:
-        "React Native • Firebase • Socket.io",
+    //   stack:
+    //     "React Native • Firebase • Socket.io",
 
-      link: "#",
-    },
+    //   link: "#",
+    // },
   ],
 
   achievements: [
