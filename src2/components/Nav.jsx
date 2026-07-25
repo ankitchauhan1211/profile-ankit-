@@ -11,6 +11,7 @@ export default function Nav() {
         <NavLink to="/about" className={linkClass}>about</NavLink>
         <NavLink to="/projects" className={linkClass}>projects</NavLink>
         <NavLink to="/contact" className={linkClass}>contact</NavLink>
+        <NavLink to="/game" className={linkClass}>game</NavLink>
       </div>
     </nav>
   );
