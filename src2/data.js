@@ -36,6 +36,9 @@ export const PROFILE = {
     "Ant Design",
     "Bootstrap",
     "REST APIs",
+    "Node.js",
+    "Express.js",
+    "Firebase Firestore",
     "Axios",
     "Firebase",
     "Google Authentication",
@@ -66,7 +69,20 @@ export const PROFILE = {
 
   projects: [
     {
+      name: "Lasting Blooms",
+      kind: "Full-stack",
+      desc:
+        "Artificial-bouquet storefront with a full admin panel — product catalogue, cart and checkout on the front, plus admin login, image uploads and soft-delete CRUD on the back.",
+
+      stack:
+        "React • Vite • Node.js • Express • Firebase Firestore • ImageKit • JWT Auth • Netlify",
+
+      link: "https://lastingblooms.netlify.app/",
+    },
+
+    {
       name: "Bestie",
+      kind: "Mobile app",
       desc:
         "A social networking and chat application with real-time messaging, audio/video calling, premium subscriptions, wallet, and user profiles.",
 
@@ -78,6 +94,7 @@ export const PROFILE = {
 
     {
       name: "Baatein",
+      kind: "Mobile app",
       desc:
         "Real-time communication application supporting chat, calling, wallet, recharge, notifications, and profile management.",
 
@@ -89,6 +106,7 @@ export const PROFILE = {
 
     {
       name: "Baatein Partner",
+      kind: "Mobile app",
       desc:
         "Partner application for consultants featuring online/offline status, wallet, earnings dashboard, call management, and profile controls.",
 
@@ -100,6 +118,7 @@ export const PROFILE = {
 
     // {
     //   name: "Bharat Home Admin Panel",
+    //   kind: "Frontend",
     //   desc:
     //     "Admin dashboard for managing users, consultants, subscriptions, permissions, analytics, and payments.",
 
@@ -111,17 +130,19 @@ export const PROFILE = {
 
     {
       name: "TheMarketPulse",
+      kind: "Frontend",
       desc:
         "Subscription-based stock market insights platform delivering daily premium market reports before market opening.",
 
       stack:
-        "React.js • Node.js • REST APIs",
+        "React.js • REST APIs • Responsive UI",
 
       link: "https://themarketspulse.com",
     },
 
     {
       name: "Girlie",
+      kind: "Mobile app",
       desc:
         "Mobile application featuring authentication, responsive UI, profile management, and modern React Native architecture.",
 
@@ -133,6 +154,7 @@ export const PROFILE = {
 
     // {
     //   name: "DuoChat",
+    //   kind: "Mobile app",
     //   desc:
     //     "Modern messaging application with authentication, profile management, and real-time conversations.",
 
@@ -160,6 +182,7 @@ export const PROFILE = {
 
   services: [
     "Frontend Development",
+    "Full-Stack Web Development",
     "React.js Development",
     "React Native App Development",
     "Responsive Website Development",

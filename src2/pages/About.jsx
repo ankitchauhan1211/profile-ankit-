@@ -1,79 +1,113 @@
-import { useState } from "react";
 import { PROFILE } from "../data";
-
-function Terminal() {
-  const [tab, setTab] = useState("about");
-  return (
-    <div className="terminal">
-      <div className="term-bar">
-        <div className="term-dot" style={{ background: "#e8524a" }}></div>
-        <div className="term-dot" style={{ background: "#e8a33d" }}></div>
-        <div className="term-dot" style={{ background: "#3d8f8b" }}></div>
-        <div className="term-title">ankit@portfolio: ~/about</div>
-      </div>
-      <div className="term-tabs">
-        <button
-          className={"term-tab" + (tab === "about" ? " active" : "")}
-          onClick={() => setTab("about")}
-        >
-          about.md
-        </button>
-        <button
-          className={"term-tab" + (tab === "skills" ? " active" : "")}
-          onClick={() => setTab("skills")}
-        >
-          skills.json
-        </button>
-      </div>
-      <div className="term-body">
-        {tab === "about" && (
-          <div>
-            {PROFILE.about.map((line, i) => (
-              <p key={i} style={{ marginBottom: "14px" }}>
-                <span className="comment"># </span>
-                {line}
-              </p>
-            ))}
-            <span className="cursor"></span>
-          </div>
-        )}
-        {tab === "skills" && (
-          <div>
-            <span className="key">const</span> skills <span className="key">=</span> [<br />
-            {PROFILE.skills.map((s, i) => (
-              <span key={i}>
-                &nbsp;&nbsp;<span className="str">"{s}"</span>
-                {i < PROFILE.skills.length - 1 ? "," : ""}
-                <br />
-              </span>
-            ))}
-            ];<span className="cursor"></span>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
+import Reveal from "../components/Reveal";
+import Marquee from "../components/Marquee";
 
 export default function About() {
   return (
-    <section id="about" className="page">
-      <div className="section-label">01 — about</div>
-      <h2 className="section-title">A little about how I work and what I'm into.</h2>
-      <Terminal />
+    <>
+      <section className="page">
+        <Reveal className="page-head">
+          <p className="eyebrow">01 — About</p>
+          <h1 className="h-display">
+            A little about how I work
+            <br />
+            <span className="accent">and what I’m into.</span>
+          </h1>
+        </Reveal>
 
-      <div className="timeline">
-        <div className="timeline-label">experience</div>
-        {PROFILE.experience.map((e, i) => (
-          <div className="timeline-row" key={i}>
-            <div className="timeline-period">{e.period}</div>
-            <div>
-              <div className="timeline-role">{e.role} <span className="timeline-org">— {e.org}</span></div>
-              <div className="timeline-desc">{e.desc}</div>
+        <div className="split">
+          <Reveal className="split-main">
+            {PROFILE.about.map((line) => (
+              <p className="lead" key={line}>
+                {line}
+              </p>
+            ))}
+
+            <div className="rule" />
+
+            <div className="stats">
+              <div className="stat">
+                <b>1.4+</b>
+                <span>Years experience</span>
+              </div>
+              <div className="stat">
+                <b>10+</b>
+                <span>Projects</span>
+              </div>
+              <div className="stat">
+                <b>{PROFILE.skills.length}+</b>
+                <span>Tools used</span>
+              </div>
             </div>
+          </Reveal>
+
+          <Reveal className="split-side">
+            <div className="frame-l">
+              <div className="code-card">
+                <div className="code-bar">
+                  <span className="code-dot" style={{ background: "var(--accent)" }} />
+                  <span className="code-dot" style={{ background: "var(--sand)" }} />
+                  <span className="code-dot" style={{ background: "#6e625a" }} />
+                  <span className="code-file">skills.json</span>
+                </div>
+                <div className="code-body">
+                  <span className="code-key">const</span> skills = [{"\n"}
+                  {PROFILE.skills.map((s, i) => (
+                    <span key={s}>
+                      {"  "}
+                      <span className="code-str">"{s}"</span>
+                      {i < PROFILE.skills.length - 1 ? "," : ""}
+                      {"\n"}
+                    </span>
+                  ))}
+                  ];
+                  <span className="caret">▍</span>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <Marquee items={PROFILE.achievements} label="Highlights" />
+
+      <section className="band">
+        <div className="sec">
+          <div className="sec-inner">
+            <Reveal>
+              <p className="eyebrow">Where I’ve worked</p>
+              <h2 className="h-display">Experience</h2>
+            </Reveal>
+
+            <div className="timeline">
+              {PROFILE.experience.map((e) => (
+                <Reveal key={e.org + e.period} className="timeline-row">
+                  <div className="timeline-when">{e.period}</div>
+                  <div className="timeline-main">
+                    <p className="timeline-role">
+                      {e.role} <span className="timeline-org">— {e.org}</span>
+                    </p>
+                    <p className="timeline-desc">{e.desc}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal>
+              <p className="eyebrow">Services</p>
+              <h2 className="h-sub">What I take on</h2>
+            </Reveal>
+
+            <Reveal className="tag-cloud">
+              {PROFILE.services.map((s) => (
+                <span className="tag" key={s}>
+                  {s}
+                </span>
+              ))}
+            </Reveal>
           </div>
-        ))}
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }
