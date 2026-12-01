@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import "./App.css";
 
@@ -10,12 +11,39 @@ import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 import Chess from "./pages/Chess";
 
+/* the 3D house is a heavy, optional experience — it only downloads
+   when a visitor actually asks for it, so the portfolio stays fast */
+const World = lazy(() => import("./world/World.jsx"));
+
+function WorldBoot() {
+  return (
+    <div className="world-boot">
+      <p className="eyebrow">Loading the experience</p>
+      <h2>
+        MY 3D
+        <br />
+        <span>WORLD</span>
+      </h2>
+      <small>Fetching the house…</small>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
       <Routes>
         {/* the game runs full-bleed with its own theme */}
+        {/* the 3D house takes over the viewport, like the game does */}
+        <Route
+          path="/world"
+          element={
+            <Suspense fallback={<WorldBoot />}>
+              <World />
+            </Suspense>
+          }
+        />
         <Route
           path="/game"
           element={

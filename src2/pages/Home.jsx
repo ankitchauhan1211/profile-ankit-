@@ -75,6 +75,9 @@ export default function Home() {
           <p className="lead in4">{PROFILE.tagline}</p>
 
           <div className="hero-actions in5">
+            <Link to="/world" className="btn btn-accent">
+              Enter my 3D world <span aria-hidden="true">↗</span>
+            </Link>
             <Link to="/projects" className="btn btn-ink">
               View my work <span aria-hidden="true">↗</span>
             </Link>
@@ -95,6 +98,16 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <Link to="/world" className="enter3d">
+            <span className="k">New · Three.js experience</span>
+            <span className="t">Enter my 3D world</span>
+            <span className="d">
+              Walk through a house where every room is a part of this portfolio — about, skills, projects,
+              experience, achievements and contact.
+            </span>
+            <span className="go">Explore in 3D ↗</span>
+          </Link>
 
           <div className="hero-card">
             <p>What I do</p>

@@ -4,6 +4,7 @@ import { NavLink, Link } from "react-router-dom";
 const LINKS = [
   { to: "/about", label: "About" },
   { to: "/projects", label: "Work" },
+  { to: "/world", label: "Explore in 3D", cls: "nav-3d" },
   { to: "/game", label: "Chess" },
   { to: "/contact", label: "Contact" },
 ];
@@ -41,7 +42,7 @@ export default function Nav() {
               key={l.to}
               to={l.to}
               onClick={close}
-              className={({ isActive }) => (isActive ? "active" : "")}
+              className={({ isActive }) => [l.cls, isActive ? "active" : ""].filter(Boolean).join(" ")}
             >
               {l.label}
             </NavLink>
